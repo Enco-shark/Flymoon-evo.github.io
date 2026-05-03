@@ -3,6 +3,27 @@
    ========================================================================== */
 
 $(document).ready(function(){
+  var root = document.documentElement;
+  var themeToggle = document.getElementById("theme-toggle");
+  var setTheme = function(theme) {
+    root.dataset.theme = theme;
+    try { localStorage.setItem("theme", theme); } catch (e) {}
+    if (themeToggle) {
+      var icon = themeToggle.querySelector("i");
+      if (icon) {
+        icon.className = theme === "light" ? "fa-solid fa-moon" : "fa-solid fa-sun";
+      }
+      themeToggle.setAttribute("aria-label", theme === "light" ? "切换到深色" : "切换到浅色");
+    }
+  };
+
+  if (themeToggle) {
+    setTheme(root.dataset.theme || "dark");
+    themeToggle.addEventListener("click", function() {
+      setTheme(root.dataset.theme === "light" ? "dark" : "light");
+    });
+  }
+
   // Sticky footer
   var bumpIt = function() {
       $("body").css("margin-bottom", $(".page__footer").outerHeight(true));
